@@ -2,42 +2,103 @@
   <div class="row g-3">
     <div class="col-12 col-md-6">
       <label for="firstName" class="form-label">First name</label>
-      <input id="firstName" type="text" class="form-control" formControlName="firstName" />
+      <input
+        id="firstName"
+        type="text"
+        class="form-control"
+        formControlName="firstName"
+        [class.is-invalid]="isInvalid('firstName')"
+        [class.is-valid]="isValid('firstName')"
+      />
+      <div class="invalid-feedback">{{ errorMessage('firstName') }}</div>
     </div>
 
     <div class="col-12 col-md-6">
       <label for="lastName" class="form-label">Last name</label>
-      <input id="lastName" type="text" class="form-control" formControlName="lastName" />
+      <input
+        id="lastName"
+        type="text"
+        class="form-control"
+        formControlName="lastName"
+        [class.is-invalid]="isInvalid('lastName')"
+        [class.is-valid]="isValid('lastName')"
+      />
+      <div class="invalid-feedback">{{ errorMessage('lastName') }}</div>
     </div>
 
     <div class="col-12 col-md-6">
       <label for="dni" class="form-label">DNI</label>
-      <input id="dni" type="text" class="form-control" formControlName="dni" placeholder="12345678Z" maxlength="9" />
+      <input
+        id="dni"
+        type="text"
+        class="form-control"
+        formControlName="dni"
+        placeholder="12345678Z"
+        maxlength="9"
+        [class.is-invalid]="isInvalid('dni')"
+        [class.is-valid]="isValid('dni')"
+      />
+      <div class="invalid-feedback">{{ errorMessage('dni') }}</div>
     </div>
 
     <div class="col-12 col-md-6">
       <label for="birthDate" class="form-label">Date of birth</label>
-      <input id="birthDate" type="date" class="form-control" formControlName="birthDate" [max]="maxBirthDate" />
+      <input
+        id="birthDate"
+        type="date"
+        class="form-control"
+        formControlName="birthDate"
+        [max]="maxBirthDate"
+        [class.is-invalid]="isInvalid('birthDate')"
+        [class.is-valid]="isValid('birthDate')"
+      />
+      <div class="invalid-feedback">{{ errorMessage('birthDate') }}</div>
     </div>
 
     <div class="col-12 col-md-6">
       <label for="email" class="form-label">Email</label>
-      <input id="email" type="email" class="form-control" formControlName="email" placeholder="name@example.com" />
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        formControlName="email"
+        placeholder="name@example.com"
+        [class.is-invalid]="isInvalid('email')"
+        [class.is-valid]="isValid('email')"
+      />
+      <div class="invalid-feedback">{{ errorMessage('email') }}</div>
     </div>
 
     <div class="col-12 col-md-6">
       <label for="phone" class="form-label">Phone</label>
-      <input id="phone" type="tel" class="form-control" formControlName="phone" placeholder="600123456" maxlength="9" />
+      <input
+        id="phone"
+        type="tel"
+        class="form-control"
+        formControlName="phone"
+        placeholder="600123456"
+        maxlength="9"
+        [class.is-invalid]="isInvalid('phone')"
+        [class.is-valid]="isValid('phone')"
+      />
+      <div class="invalid-feedback">{{ errorMessage('phone') }}</div>
     </div>
 
     <div class="col-12">
       <label for="course" class="form-label">Course</label>
-      <select id="course" class="form-select" formControlName="course">
+      <select
+        id="course"
+        class="form-select"
+        formControlName="course"
+        [class.is-invalid]="isInvalid('course')"
+        [class.is-valid]="isValid('course')"
+      >
         <option value="" disabled>Select a course</option>
         @for (course of courses; track course) {
           <option [value]="course">{{ course }}</option>
         }
       </select>
+      <div class="invalid-feedback">{{ errorMessage('course') }}</div>
     </div>
 
     <div class="col-12">
@@ -50,16 +111,31 @@
             formControlName="modality"
             [id]="'modality-' + modality.value"
             [value]="modality.value"
+            [class.is-invalid]="isInvalid('modality')"
           />
-          <label class="form-check-label" [for]="'modality-' + modality.value">{{ modality.label }}</label>
+          <label class="form-check-label" [for]="'modality-' + modality.value">{{
+            modality.label
+          }}</label>
         </div>
+      }
+      @if (isInvalid('modality')) {
+        <div class="invalid-feedback d-block">{{ errorMessage('modality') }}</div>
       }
     </div>
 
     <div class="col-12">
       <div class="form-check">
-        <input id="acceptTerms" type="checkbox" class="form-check-input" formControlName="acceptTerms" />
+        <input
+          id="acceptTerms"
+          type="checkbox"
+          class="form-check-input"
+          formControlName="acceptTerms"
+          [class.is-invalid]="isInvalid('acceptTerms')"
+        />
         <label for="acceptTerms" class="form-check-label">I accept the terms and conditions</label>
+        @if (isInvalid('acceptTerms')) {
+          <div class="invalid-feedback d-block">{{ errorMessage('acceptTerms') }}</div>
+        }
       </div>
     </div>
 
