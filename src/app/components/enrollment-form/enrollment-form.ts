@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -30,6 +30,12 @@ const FIELD_MESSAGES: Record<string, Record<string, string>> = {
   modality: { required: 'Select a modality' },
 };
 
+const STEPS = [
+  { title: 'Personal data', fields: ['firstName', 'lastName', 'dni', 'birthDate'] },
+  { title: 'Contact', fields: ['email', 'phone'] },
+  { title: 'Course', fields: ['course', 'modality', 'acceptTerms'] },
+];
+
 @Component({
   selector: 'app-enrollment-form',
   imports: [ReactiveFormsModule],
@@ -40,6 +46,11 @@ export class EnrollmentForm {
   private readonly enrollmentService = inject(EnrollmentService);
 
   readonly enrolled = output<Enrollment>();
+
+  readonly steps = STEPS;
+  readonly currentStep = signal(0);
+  readonly progress = computed(() => Math.round(((this.currentStep() + 1) / STEPS.length) * 100));
+  readonly isLastStep = computed(() => this.currentStep() === STEPS.length - 1);
 
   readonly courses = COURSES;
   readonly modalities = MODALITIES;
@@ -79,6 +90,20 @@ export class EnrollmentForm {
     return FIELD_MESSAGES[name]?.[key] ?? ERROR_MESSAGES[key] ?? 'Invalid value';
   }
 
+  next(): void {
+    const fields = STEPS[this.currentStep()].fields;
+    const controls = fields.map((name) => this.form.get(name)!);
+    if (controls.some((control) => control.invalid)) {
+      controls.forEach((control) => control.markAsTouched());
+      return;
+    }
+    this.currentStep.update((step) => Math.min(step + 1, STEPS.length - 1));
+  }
+
+  back(): void {
+    this.currentStep.update((step) => Math.max(step - 1, 0));
+  }
+
   onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -91,6 +116,7 @@ export class EnrollmentForm {
     } as EnrollmentData;
     const enrollment = this.enrollmentService.add(data);
     this.form.reset();
+    this.currentStep.set(0);
     this.enrolled.emit(enrollment);
   }
 

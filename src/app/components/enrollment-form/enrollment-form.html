@@ -1,146 +1,184 @@
 <form class="card card-body shadow-sm" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-  <div class="row g-3">
-    <div class="col-12 col-md-6">
-      <label for="firstName" class="form-label">First name</label>
-      <input
-        id="firstName"
-        type="text"
-        class="form-control"
-        formControlName="firstName"
-        [class.is-invalid]="isInvalid('firstName')"
-        [class.is-valid]="isValid('firstName')"
-      />
-      <div class="invalid-feedback">{{ errorMessage('firstName') }}</div>
-    </div>
-
-    <div class="col-12 col-md-6">
-      <label for="lastName" class="form-label">Last name</label>
-      <input
-        id="lastName"
-        type="text"
-        class="form-control"
-        formControlName="lastName"
-        [class.is-invalid]="isInvalid('lastName')"
-        [class.is-valid]="isValid('lastName')"
-      />
-      <div class="invalid-feedback">{{ errorMessage('lastName') }}</div>
-    </div>
-
-    <div class="col-12 col-md-6">
-      <label for="dni" class="form-label">DNI</label>
-      <input
-        id="dni"
-        type="text"
-        class="form-control"
-        formControlName="dni"
-        placeholder="12345678Z"
-        maxlength="9"
-        [class.is-invalid]="isInvalid('dni')"
-        [class.is-valid]="isValid('dni')"
-      />
-      <div class="invalid-feedback">{{ errorMessage('dni') }}</div>
-    </div>
-
-    <div class="col-12 col-md-6">
-      <label for="birthDate" class="form-label">Date of birth</label>
-      <input
-        id="birthDate"
-        type="date"
-        class="form-control"
-        formControlName="birthDate"
-        [max]="maxBirthDate"
-        [class.is-invalid]="isInvalid('birthDate')"
-        [class.is-valid]="isValid('birthDate')"
-      />
-      <div class="invalid-feedback">{{ errorMessage('birthDate') }}</div>
-    </div>
-
-    <div class="col-12 col-md-6">
-      <label for="email" class="form-label">Email</label>
-      <input
-        id="email"
-        type="email"
-        class="form-control"
-        formControlName="email"
-        placeholder="name@example.com"
-        [class.is-invalid]="isInvalid('email')"
-        [class.is-valid]="isValid('email')"
-      />
-      <div class="invalid-feedback">{{ errorMessage('email') }}</div>
-    </div>
-
-    <div class="col-12 col-md-6">
-      <label for="phone" class="form-label">Phone</label>
-      <input
-        id="phone"
-        type="tel"
-        class="form-control"
-        formControlName="phone"
-        placeholder="600123456"
-        maxlength="9"
-        [class.is-invalid]="isInvalid('phone')"
-        [class.is-valid]="isValid('phone')"
-      />
-      <div class="invalid-feedback">{{ errorMessage('phone') }}</div>
-    </div>
-
-    <div class="col-12">
-      <label for="course" class="form-label">Course</label>
-      <select
-        id="course"
-        class="form-select"
-        formControlName="course"
-        [class.is-invalid]="isInvalid('course')"
-        [class.is-valid]="isValid('course')"
+  <div class="mb-4">
+    <div class="d-flex justify-content-between small text-secondary mb-1">
+      <span
+        >Step {{ currentStep() + 1 }} of {{ steps.length }}: {{ steps[currentStep()].title }}</span
       >
-        <option value="" disabled>Select a course</option>
-        @for (course of courses; track course) {
-          <option [value]="course">{{ course }}</option>
-        }
-      </select>
-      <div class="invalid-feedback">{{ errorMessage('course') }}</div>
+      <span>{{ progress() }}%</span>
     </div>
-
-    <div class="col-12">
-      <span class="form-label d-block">Modality</span>
-      @for (modality of modalities; track modality.value) {
-        <div class="form-check form-check-inline">
-          <input
-            class="form-check-input"
-            type="radio"
-            formControlName="modality"
-            [id]="'modality-' + modality.value"
-            [value]="modality.value"
-            [class.is-invalid]="isInvalid('modality')"
-          />
-          <label class="form-check-label" [for]="'modality-' + modality.value">{{
-            modality.label
-          }}</label>
-        </div>
-      }
-      @if (isInvalid('modality')) {
-        <div class="invalid-feedback d-block">{{ errorMessage('modality') }}</div>
-      }
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Enrollment progress"
+      [attr.aria-valuenow]="progress()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="progress-bar" [style.width.%]="progress()"></div>
     </div>
-
-    <div class="col-12">
-      <div class="form-check">
+  </div>
+  <div class="row g-3">
+    @if (currentStep() === 0) {
+      <div class="col-12 col-md-6">
+        <label for="firstName" class="form-label">First name</label>
         <input
-          id="acceptTerms"
-          type="checkbox"
-          class="form-check-input"
-          formControlName="acceptTerms"
-          [class.is-invalid]="isInvalid('acceptTerms')"
+          id="firstName"
+          type="text"
+          class="form-control"
+          formControlName="firstName"
+          [class.is-invalid]="isInvalid('firstName')"
+          [class.is-valid]="isValid('firstName')"
         />
-        <label for="acceptTerms" class="form-check-label">I accept the terms and conditions</label>
-        @if (isInvalid('acceptTerms')) {
-          <div class="invalid-feedback d-block">{{ errorMessage('acceptTerms') }}</div>
+        <div class="invalid-feedback">{{ errorMessage('firstName') }}</div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="lastName" class="form-label">Last name</label>
+        <input
+          id="lastName"
+          type="text"
+          class="form-control"
+          formControlName="lastName"
+          [class.is-invalid]="isInvalid('lastName')"
+          [class.is-valid]="isValid('lastName')"
+        />
+        <div class="invalid-feedback">{{ errorMessage('lastName') }}</div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="dni" class="form-label">DNI</label>
+        <input
+          id="dni"
+          type="text"
+          class="form-control"
+          formControlName="dni"
+          placeholder="12345678Z"
+          maxlength="9"
+          [class.is-invalid]="isInvalid('dni')"
+          [class.is-valid]="isValid('dni')"
+        />
+        <div class="invalid-feedback">{{ errorMessage('dni') }}</div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="birthDate" class="form-label">Date of birth</label>
+        <input
+          id="birthDate"
+          type="date"
+          class="form-control"
+          formControlName="birthDate"
+          [max]="maxBirthDate"
+          [class.is-invalid]="isInvalid('birthDate')"
+          [class.is-valid]="isValid('birthDate')"
+        />
+        <div class="invalid-feedback">{{ errorMessage('birthDate') }}</div>
+      </div>
+    }
+
+    @if (currentStep() === 1) {
+      <div class="col-12 col-md-6">
+        <label for="email" class="form-label">Email</label>
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          formControlName="email"
+          placeholder="name@example.com"
+          [class.is-invalid]="isInvalid('email')"
+          [class.is-valid]="isValid('email')"
+        />
+        <div class="invalid-feedback">{{ errorMessage('email') }}</div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="phone" class="form-label">Phone</label>
+        <input
+          id="phone"
+          type="tel"
+          class="form-control"
+          formControlName="phone"
+          placeholder="600123456"
+          maxlength="9"
+          [class.is-invalid]="isInvalid('phone')"
+          [class.is-valid]="isValid('phone')"
+        />
+        <div class="invalid-feedback">{{ errorMessage('phone') }}</div>
+      </div>
+    }
+
+    @if (currentStep() === 2) {
+      <div class="col-12">
+        <label for="course" class="form-label">Course</label>
+        <select
+          id="course"
+          class="form-select"
+          formControlName="course"
+          [class.is-invalid]="isInvalid('course')"
+          [class.is-valid]="isValid('course')"
+        >
+          <option value="" disabled>Select a course</option>
+          @for (course of courses; track course) {
+            <option [value]="course">{{ course }}</option>
+          }
+        </select>
+        <div class="invalid-feedback">{{ errorMessage('course') }}</div>
+      </div>
+
+      <div class="col-12">
+        <span class="form-label d-block">Modality</span>
+        @for (modality of modalities; track modality.value) {
+          <div class="form-check form-check-inline">
+            <input
+              class="form-check-input"
+              type="radio"
+              formControlName="modality"
+              [id]="'modality-' + modality.value"
+              [value]="modality.value"
+              [class.is-invalid]="isInvalid('modality')"
+            />
+            <label class="form-check-label" [for]="'modality-' + modality.value">{{
+              modality.label
+            }}</label>
+          </div>
+        }
+        @if (isInvalid('modality')) {
+          <div class="invalid-feedback d-block">{{ errorMessage('modality') }}</div>
         }
       </div>
-    </div>
 
-    <div class="col-12 d-grid d-md-flex justify-content-md-end">
-      <button type="submit" class="btn btn-primary px-4" [disabled]="form.invalid">Enroll</button>
+      <div class="col-12">
+        <div class="form-check">
+          <input
+            id="acceptTerms"
+            type="checkbox"
+            class="form-check-input"
+            formControlName="acceptTerms"
+            [class.is-invalid]="isInvalid('acceptTerms')"
+          />
+          <label for="acceptTerms" class="form-check-label"
+            >I accept the terms and conditions</label
+          >
+          @if (isInvalid('acceptTerms')) {
+            <div class="invalid-feedback d-block">{{ errorMessage('acceptTerms') }}</div>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="col-12 d-flex flex-column-reverse flex-md-row justify-content-md-between gap-2">
+      <button
+        type="button"
+        class="btn btn-outline-secondary px-4"
+        [class.invisible]="currentStep() === 0"
+        (click)="back()"
+      >
+        Back
+      </button>
+      @if (isLastStep()) {
+        <button type="submit" class="btn btn-primary px-4" [disabled]="form.invalid">Enroll</button>
+      } @else {
+        <button type="button" class="btn btn-primary px-4" (click)="next()">Next</button>
+      }
     </div>
   </div>
 </form>
