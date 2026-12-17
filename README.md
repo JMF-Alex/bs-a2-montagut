@@ -1,59 +1,81 @@
-# BsA2
+# BS-A2 · Course Enrollment Form
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Course enrollment form built with **Angular** and **Bootstrap 5**, with reactive forms, custom validators, a summary modal, a table of enrollments and browser persistence.
 
-## Development server
+Exercise BS-A2 (Bootstrap + Angular, intermediate level) of the course *Desarrollo de interfaces con Bootstrap y Tailwind · React, Vue.js y Angular*.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Reactive form with these fields: first name, last name, DNI, email, phone, date of birth, course (select), modality (radio: in person / online) and acceptance of terms (checkbox).
+- Validations:
+  - Required fields.
+  - Email format.
+  - DNI with the correct letter (custom validator).
+  - Phone with exactly 9 digits.
+  - Minimum age of 16 (custom validator).
+  - Extra: a DNI that is already enrolled is rejected.
+- Error messages under each field, shown only once the field has been touched.
+- Bootstrap `is-valid` / `is-invalid` classes applied dynamically.
+- Submit button disabled while the form is invalid.
+- On submit: a modal with the summary of the data and a success alert.
+- Table of enrollments under the form, stored through a service and persisted in `localStorage`.
+- Responsive layout for mobile, tablet and desktop.
+- Optional extensions:
+  - Multi-step form with a progress bar.
+  - Deleting enrollments from the table.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Requirements
 
-## Code scaffolding
+- Node.js (LTS)
+- pnpm
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Installation and running
 
 ```bash
-ng test
+pnpm install
+pnpm start
 ```
 
-## Running end-to-end tests
+The app is served at http://localhost:4200. `pnpm start` runs `ng serve`.
 
-For end-to-end (e2e) testing, run:
+Other scripts:
 
 ```bash
-ng e2e
+pnpm build
+pnpm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Project structure
 
-## Additional Resources
+```
+src/app/
+├── app.ts / app.html              Root component: page layout, success alert and modal control
+├── components/
+│   ├── enrollment-form/           Multi-step reactive form, validation messages and Bootstrap classes
+│   ├── summary-modal/             Modal with the summary of the submitted data
+│   └── enrollment-table/          Table of enrollments with the delete action
+├── models/
+│   └── enrollment.model.ts        Types, list of courses and list of modalities
+├── services/
+│   └── enrollment.service.ts      Stores enrollments in a signal and in localStorage
+└── validators/
+    ├── dni.validator.ts           DNI format and control letter
+    └── age.validator.ts           Minimum age and date checks
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Component communication
+
+- `EnrollmentForm` saves the data through `EnrollmentService` and emits the saved enrollment with the `enrolled` output.
+- `App` receives that event, shows the success alert and opens `SummaryModal`.
+- `EnrollmentTable` reads the `enrollments` signal of the service, so it updates by itself when an enrollment is added or removed.
+
+## Tests
+
+Unit tests with Vitest cover the service and both custom validators (`pnpm test`).
+
+## Use of AI and external code
+
+- The project skeleton was generated with the official Angular CLI (`ng new`).
+- Bootstrap 5 is used as an external dependency, following its official documentation.
+- This project has been made with the assistance of Claude (by Anthropic).
+- The DNI control letter algorithm (number modulo 23 over the string `TRWAGMYFPDXBNJZSQVHLCKE`) is the standard public algorithm.
