@@ -1,0 +1,44 @@
+<div
+  class="modal d-block"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="summaryTitle"
+  (click)="close()"
+>
+  <div
+    class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="summaryTitle">Enrollment summary</h2>
+        <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+      </div>
+      <div class="modal-body">
+        <dl class="row mb-0">
+          <dt class="col-5">Name</dt>
+          <dd class="col-7">{{ enrollment().firstName }} {{ enrollment().lastName }}</dd>
+          <dt class="col-5">DNI</dt>
+          <dd class="col-7">{{ enrollment().dni }}</dd>
+          <dt class="col-5">Email</dt>
+          <dd class="col-7 text-break">{{ enrollment().email }}</dd>
+          <dt class="col-5">Phone</dt>
+          <dd class="col-7">{{ enrollment().phone }}</dd>
+          <dt class="col-5">Date of birth</dt>
+          <dd class="col-7">{{ enrollment().birthDate }}</dd>
+          <dt class="col-5">Course</dt>
+          <dd class="col-7">{{ enrollment().course }}</dd>
+          <dt class="col-5">Modality</dt>
+          <dd class="col-7">{{ modalityLabel() }}</dd>
+          <dt class="col-5">Terms</dt>
+          <dd class="col-7 mb-0">Accepted</dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="close()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show"></div>

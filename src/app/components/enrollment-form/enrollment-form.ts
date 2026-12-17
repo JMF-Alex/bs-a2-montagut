@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -7,7 +7,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { COURSES, EnrollmentData, MODALITIES } from '../../models/enrollment.model';
+import { COURSES, Enrollment, EnrollmentData, MODALITIES } from '../../models/enrollment.model';
 import { EnrollmentService } from '../../services/enrollment.service';
 import { minAgeValidator } from '../../validators/age.validator';
 import { dniValidator } from '../../validators/dni.validator';
@@ -38,6 +38,8 @@ const FIELD_MESSAGES: Record<string, Record<string, string>> = {
 export class EnrollmentForm {
   private readonly fb = inject(FormBuilder).nonNullable;
   private readonly enrollmentService = inject(EnrollmentService);
+
+  readonly enrolled = output<Enrollment>();
 
   readonly courses = COURSES;
   readonly modalities = MODALITIES;
@@ -87,8 +89,9 @@ export class EnrollmentForm {
       ...value,
       dni: value.dni.trim().toUpperCase(),
     } as EnrollmentData;
-    this.enrollmentService.add(data);
+    const enrollment = this.enrollmentService.add(data);
     this.form.reset();
+    this.enrolled.emit(enrollment);
   }
 
   private dniNotRegistered(): ValidatorFn {

@@ -1,4 +1,21 @@
 <main class="container py-4">
   <h1 class="h3 mb-4">Course Enrollment</h1>
-  <app-enrollment-form />
+
+  @if (showAlert()) {
+    <div class="alert alert-success alert-dismissible" role="alert">
+      Enrollment completed successfully.
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        (click)="showAlert.set(false)"
+      ></button>
+    </div>
+  }
+
+  <app-enrollment-form (enrolled)="onEnrolled($event)" />
 </main>
+
+@if (showModal() && lastEnrollment(); as enrollment) {
+  <app-summary-modal [enrollment]="enrollment" (closed)="showModal.set(false)" />
+}
