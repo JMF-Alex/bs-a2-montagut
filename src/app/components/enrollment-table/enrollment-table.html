@@ -1,0 +1,43 @@
+<section class="mt-5">
+  <h2 class="h4 mb-3">Enrollments</h2>
+
+  @if (enrollments().length === 0) {
+    <div class="alert alert-secondary mb-0" role="status">No enrollments yet.</div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">DNI</th>
+            <th scope="col">Email</th>
+            <th scope="col">Phone</th>
+            <th scope="col">Course</th>
+            <th scope="col">Modality</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of enrollments(); track item.id) {
+            <tr>
+              <th scope="row">{{ item.id }}</th>
+              <td>{{ item.firstName }} {{ item.lastName }}</td>
+              <td>{{ item.dni }}</td>
+              <td>{{ item.email }}</td>
+              <td>{{ item.phone }}</td>
+              <td>{{ item.course }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [class]="item.modality === 'online' ? 'text-bg-info' : 'text-bg-secondary'"
+                >
+                  {{ modalityLabel(item.modality) }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
