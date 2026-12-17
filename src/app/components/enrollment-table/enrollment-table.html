@@ -10,11 +10,11 @@
           <tr>
             <th scope="col">#</th>
             <th scope="col">Name</th>
-            <th scope="col">DNI</th>
-            <th scope="col">Email</th>
-            <th scope="col">Phone</th>
+            <th scope="col" class="d-none d-sm-table-cell">DNI</th>
+            <th scope="col" class="d-none d-lg-table-cell">Email</th>
+            <th scope="col" class="d-none d-lg-table-cell">Phone</th>
             <th scope="col">Course</th>
-            <th scope="col">Modality</th>
+            <th scope="col" class="d-none d-md-table-cell">Modality</th>
           </tr>
         </thead>
         <tbody>
@@ -22,11 +22,11 @@
             <tr>
               <th scope="row">{{ item.id }}</th>
               <td>{{ item.firstName }} {{ item.lastName }}</td>
-              <td>{{ item.dni }}</td>
-              <td>{{ item.email }}</td>
-              <td>{{ item.phone }}</td>
+              <td class="d-none d-sm-table-cell">{{ item.dni }}</td>
+              <td class="d-none d-lg-table-cell text-break">{{ item.email }}</td>
+              <td class="d-none d-lg-table-cell">{{ item.phone }}</td>
               <td>{{ item.course }}</td>
-              <td>
+              <td class="d-none d-md-table-cell">
                 <span
                   class="badge"
                   [class]="item.modality === 'online' ? 'text-bg-info' : 'text-bg-secondary'"

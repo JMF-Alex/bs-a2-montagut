@@ -1,22 +1,33 @@
-<main class="container py-4">
-  <h1 class="h3 mb-4">Course Enrollment</h1>
-
-  @if (showAlert()) {
-    <div class="alert alert-success alert-dismissible" role="alert">
-      Enrollment completed successfully.
-      <button
-        type="button"
-        class="btn-close"
-        aria-label="Close"
-        (click)="showAlert.set(false)"
-      ></button>
+<div class="bg-light min-vh-100">
+  <header class="bg-primary text-white py-4 py-md-5 mb-4">
+    <div class="container">
+      <h1 class="h2 mb-1">Course Enrollment</h1>
+      <p class="mb-0 opacity-75">Fill in the form to reserve your place in one of our courses.</p>
     </div>
-  }
+  </header>
 
-  <app-enrollment-form (enrolled)="onEnrolled($event)" />
+  <main class="container pb-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10 col-xl-8">
+        @if (showAlert()) {
+          <div class="alert alert-success alert-dismissible" role="alert">
+            Enrollment completed successfully.
+            <button
+              type="button"
+              class="btn-close"
+              aria-label="Close"
+              (click)="showAlert.set(false)"
+            ></button>
+          </div>
+        }
 
-  <app-enrollment-table />
-</main>
+        <app-enrollment-form (enrolled)="onEnrolled($event)" />
+      </div>
+    </div>
+
+    <app-enrollment-table />
+  </main>
+</div>
 
 @if (showModal() && lastEnrollment(); as enrollment) {
   <app-summary-modal [enrollment]="enrollment" (closed)="showModal.set(false)" />
